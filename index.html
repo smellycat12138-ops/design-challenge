@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
   <title>设计大闯关</title>
   <style>
     :root {
@@ -280,6 +281,33 @@
       background: var(--panel);
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
       transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+
+    .image-frame.is-loading::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(255, 255, 255, 0) 35%,
+        rgba(255, 255, 255, 0.72) 50%,
+        rgba(255, 255, 255, 0) 65%
+      );
+      transform: translateX(-100%);
+      animation: image-loading 1.1s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes image-loading {
+      to {
+        transform: translateX(100%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .image-frame.is-loading::after {
+        animation: none;
+      }
     }
 
     .image-frame img {
@@ -798,8 +826,8 @@
         type: "image-compare",
         id: "001",
         images: [
-          "assets/questions/question-001_Y.png",
-          "assets/questions/question-001_N.png"
+          "assets/questions/question-001_Y.e09d39a73b.webp",
+          "assets/questions/question-001_N.8a56521ca4.webp"
         ],
         explanation: "圆角图片对齐时不要完全左对齐。设计中遇到图片带有圆角时，文字排版不适合完全基于图片左对齐；适当预留间距能让视觉更平衡，版面结构也更稳重。"
       },
@@ -807,8 +835,8 @@
         type: "image-compare",
         id: "002",
         images: [
-          "assets/questions/question-002_N.png",
-          "assets/questions/question-002_Y.png"
+          "assets/questions/question-002_N.b02caeee25.webp",
+          "assets/questions/question-002_Y.feab038b83.webp"
         ],
         explanation: "同属性版块需要统一图标设计规范，避免风格、大小、粗细、圆角、比例、透视、角度、疏密、间距和正负形混搭。"
       },
@@ -816,8 +844,8 @@
         type: "image-compare",
         id: "003",
         images: [
-          "assets/questions/question-003_Y.png",
-          "assets/questions/question-003_N.png"
+          "assets/questions/question-003_Y.ee24635e83.webp",
+          "assets/questions/question-003_N.70ad32668a.webp"
         ],
         explanation: "在可视化场景中，可通过字体、字号、字重和颜色深浅对比突出特殊数据。"
       },
@@ -825,8 +853,8 @@
         type: "image-compare",
         id: "008",
         images: [
-          "assets/questions/question-008_N.png",
-          "assets/questions/question-008_Y.png"
+          "assets/questions/question-008_N.88008306eb.webp",
+          "assets/questions/question-008_Y.00897ca706.webp"
         ],
         explanation: "按钮渐变色宜选择邻近色，使视觉效果更和谐、舒适。"
       },
@@ -834,8 +862,8 @@
         type: "image-compare",
         id: "009",
         images: [
-          "assets/questions/question-009_Y.png",
-          "assets/questions/question-009_N.png"
+          "assets/questions/question-009_Y.c81c3c5378.webp",
+          "assets/questions/question-009_N.3fa961e586.webp"
         ],
         explanation: "按钮在白色、浅色和深色背景中都应保持足够对比度与可读性。"
       },
@@ -843,8 +871,8 @@
         type: "image-compare",
         id: "011",
         images: [
-          "assets/questions/question-011_N.png",
-          "assets/questions/question-011_Y.png"
+          "assets/questions/question-011_N.7052c9a669.webp",
+          "assets/questions/question-011_Y.5d380520ea.webp"
         ],
         explanation: "不能利用用户的不小心进行设计，关键操作前应确认用户的真实意图。"
       },
@@ -852,8 +880,8 @@
         type: "image-compare",
         id: "012",
         images: [
-          "assets/questions/question-012_Y.png",
-          "assets/questions/question-012_N.png"
+          "assets/questions/question-012_Y.ce309ce807.webp",
+          "assets/questions/question-012_N.c9ed1c1715.webp"
         ],
         explanation: "需要清晰区分占位符、字段标签和用户已经输入的内容。"
       },
@@ -861,8 +889,8 @@
         type: "image-compare",
         id: "013",
         images: [
-          "assets/questions/question-013_N.png",
-          "assets/questions/question-013_Y.png"
+          "assets/questions/question-013_N.174f457813.webp",
+          "assets/questions/question-013_Y.a960f7878f.webp"
         ],
         explanation: "当按钮对应“取消订阅”等破坏性动作时，旁边的安全操作不宜再使用“取消”或“以后再说”。改用“保持订阅”等语义明确、方向相反的积极标签，可以减少词义竞争与负面暗示，帮助用户快速分辨安全和危险操作。"
       },
@@ -870,8 +898,8 @@
         type: "image-compare",
         id: "014",
         images: [
-          "assets/questions/question-014_Y.png",
-          "assets/questions/question-014_N.png"
+          "assets/questions/question-014_Y.fbdfb51016.webp",
+          "assets/questions/question-014_N.3137dd7e2c.webp"
         ],
         explanation: "圆角不统一会造成视觉割裂。不仅元素本身的圆角数值需要一致，同一模块内各元素的圆角也应遵循统一规范。"
       },
@@ -879,8 +907,8 @@
         type: "image-compare",
         id: "015",
         images: [
-          "assets/questions/question-015_N.png",
-          "assets/questions/question-015_Y.png"
+          "assets/questions/question-015_N.1d19ff2aff.webp",
+          "assets/questions/question-015_Y.5ad0659e70.webp"
         ],
         explanation: "评价筛选标签不宜混用过多颜色。只保留一种主色突出当前选中的“全部”标签，其余标签统一使用灰色，可以减少视觉干扰，帮助用户更快完成筛选。"
       },
@@ -888,8 +916,8 @@
         type: "image-compare",
         id: "016",
         images: [
-          "assets/questions/question-016_Y.png",
-          "assets/questions/question-016_N.png"
+          "assets/questions/question-016_Y.1d751f951f.webp",
+          "assets/questions/question-016_N.ddfd0ef2eb.webp"
         ],
         explanation: "卡片式布局将容量与价格信息分层展示，在移动端小屏幕中更清晰易读，能帮助用户快速获取信息并做出选择，也更符合直观、便捷和轻量化的移动端交互逻辑。"
       }
@@ -1091,9 +1119,11 @@
     let alternateImage = "";
     let showingAlternate = false;
     let answerHistory = [];
+    let preloadHandle = 0;
+    const preloadedImages = new Map();
 
     function isCorrectImage(src) {
-      return /_Y\.(png|jpe?g|webp|gif|svg)$/i.test(src);
+      return /_Y(?:\.[a-f0-9]{10})?\.(png|jpe?g|webp|gif|svg)$/i.test(src);
     }
 
     function showScreen(screen) {
@@ -1156,28 +1186,68 @@
 
     function fallbackLabel(src) {
       const file = src.split("/").pop() || "Placeholder";
-      return `${file.replace(/\.(png|jpe?g|webp|gif|svg)$/i, "")}<br>image placeholder`;
+      return `${file.replace(/(?:\.[a-f0-9]{10})?\.(png|jpe?g|webp|gif|svg)$/i, "")}<br>image placeholder`;
     }
 
     function imageFrame(src, altText) {
       const wrapper = document.createElement("div");
-      wrapper.className = "image-frame";
+      wrapper.className = "image-frame is-loading";
 
       const img = document.createElement("img");
-      img.src = src;
       img.alt = altText;
+      img.decoding = "async";
+      img.loading = "eager";
+      img.fetchPriority = "high";
 
       const placeholder = document.createElement("div");
       placeholder.className = "placeholder hidden";
       placeholder.innerHTML = fallbackLabel(src);
 
+      img.addEventListener("load", () => {
+        wrapper.classList.remove("is-loading");
+      });
+
       img.addEventListener("error", () => {
+        wrapper.classList.remove("is-loading");
         img.classList.add("hidden");
         placeholder.classList.remove("hidden");
       });
 
+      img.src = src;
       wrapper.append(img, placeholder);
       return wrapper;
+    }
+
+    function cancelNextQuestionPreload() {
+      if (!preloadHandle) return;
+      if ("cancelIdleCallback" in window) {
+        window.cancelIdleCallback(preloadHandle);
+      } else {
+        window.clearTimeout(preloadHandle);
+      }
+      preloadHandle = 0;
+    }
+
+    function preloadNextQuestionImages() {
+      cancelNextQuestionPreload();
+      const nextQuestion = activeQuestions[currentIndex + 1];
+      if (!nextQuestion || nextQuestion.type !== "image-compare") return;
+
+      const preload = () => {
+        preloadHandle = 0;
+        nextQuestion.images.forEach((src) => {
+          if (preloadedImages.has(src)) return;
+          const image = new Image();
+          image.decoding = "async";
+          image.fetchPriority = "low";
+          image.src = src;
+          preloadedImages.set(src, image);
+        });
+      };
+
+      preloadHandle = "requestIdleCallback" in window
+        ? window.requestIdleCallback(preload, { timeout: 1200 })
+        : window.setTimeout(preload, 250);
     }
 
     function renderQuestion() {
@@ -1200,6 +1270,7 @@
           return;
         }
         renderImageCompareQuestion(question);
+        preloadNextQuestionImages();
         return;
       }
 
@@ -1528,6 +1599,7 @@
     }
 
     function returnToChapterSelection() {
+      cancelNextQuestionPreload();
       setChapterInUrl("");
       activeChapterKey = "";
       activeQuestions = [];

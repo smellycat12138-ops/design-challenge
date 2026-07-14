@@ -22,7 +22,8 @@
 - 页面和题库配置位于 `index.html`。
 - 图片题素材位于 `assets/questions/`。
 - 品牌资源位于 `assets/brand/`。
-- 新增或调整题目时，请参考 [`assets/questions/README.md`](assets/questions/README.md)。
+- 题图使用带内容哈希的 WebP 文件，以获得更小体积和长期浏览器缓存。
+- 新增或调整题目时，请参考 [`assets/questions/README.md`](assets/questions/README.md)，重新生成 WebP 后再更新 `index.html` 中的图片路径。
 
 ## 计分规则
 
