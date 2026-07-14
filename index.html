@@ -1103,6 +1103,21 @@
       screen.classList.remove("hidden");
     }
 
+    function getChapterFromUrl() {
+      const chapterKey = new URL(window.location.href).searchParams.get("chapter");
+      return Object.hasOwn(chapters, chapterKey) ? chapterKey : "";
+    }
+
+    function setChapterInUrl(chapterKey) {
+      const url = new URL(window.location.href);
+      if (chapterKey) {
+        url.searchParams.set("chapter", chapterKey);
+      } else {
+        url.searchParams.delete("chapter");
+      }
+      window.history.replaceState({}, "", url);
+    }
+
     function getScorePercent(points) {
       const maxScore = Math.max(activeQuestions.length * 10, 1);
       return Math.round((points / maxScore) * 100);
@@ -1501,6 +1516,7 @@
     function startChapter(chapterKey) {
       const chapter = chapters[chapterKey];
       if (!chapter) return;
+      setChapterInUrl(chapterKey);
       activeChapterKey = chapterKey;
       activeQuestions = pickRandomQuestions(chapter.questions, 10);
       currentIndex = 0;
@@ -1512,6 +1528,7 @@
     }
 
     function returnToChapterSelection() {
+      setChapterInUrl("");
       activeChapterKey = "";
       activeQuestions = [];
       currentIndex = 0;
@@ -1540,6 +1557,13 @@
     restartButton.addEventListener("click", () => startChapter(activeChapterKey));
     chapterHomeButton.addEventListener("click", returnToChapterSelection);
     logoHomeButton.addEventListener("click", returnToChapterSelection);
+
+    const requestedChapterKey = getChapterFromUrl();
+    if (requestedChapterKey) {
+      startChapter(requestedChapterKey);
+    } else if (new URL(window.location.href).searchParams.has("chapter")) {
+      setChapterInUrl("");
+    }
   </script>
 </body>
 </html>

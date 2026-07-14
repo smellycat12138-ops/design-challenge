@@ -4,7 +4,14 @@
 
 ## 在线体验
 
-[打开设计大闯关](https://smellycat12138-ops.github.io/design-challenge/)
+[打开设计大闯关](https://design-challenge.pages.dev/)
+
+篇章直达链接：
+
+- [面试篇](https://design-challenge.pages.dev/?chapter=interview)
+- [设计知识篇](https://design-challenge.pages.dev/?chapter=design-knowledge)
+
+备用地址：[GitHub Pages](https://smellycat12138-ops.github.io/design-challenge/)
 
 ## 本地运行
 
