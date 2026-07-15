@@ -15,7 +15,7 @@
       --accent: #03E4A4;
       --accent-dark: #03E4A4;
       --green: #22b86b;
-      --red: #ff4269;
+      --red: #ff4d4f;
       --line: rgba(255, 255, 255, 0.18);
       --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
     }
@@ -511,7 +511,19 @@
 
     .option-card.incorrect {
       border-color: var(--red);
-      background: rgba(255, 66, 105, 0.09);
+      background: #fff2f0;
+    }
+
+    .option-card.incorrect:has(input:checked) {
+      border-color: #ff7875;
+      background: #fff2f0;
+    }
+
+    .option-card.incorrect .option-marker,
+    .option-card.incorrect:has(input:checked) .option-marker {
+      border-color: var(--red);
+      background: var(--red);
+      color: #fff;
     }
 
     .option-card.is-locked {
